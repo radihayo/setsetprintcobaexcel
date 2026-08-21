@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix SATSET PRINT",
+  "description": "Sistem layanan pemesanan printing digital untuk koperasi sekolah. Print tanpa antre, tinggal tunggu di kelas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

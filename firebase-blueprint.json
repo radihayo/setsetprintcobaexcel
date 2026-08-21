@@ -1,0 +1,58 @@
+{
+  "entities": {
+    "Order": {
+      "title": "Order",
+      "description": "Dokumen antrean pemesanan print siswa atau umum",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "description": "ID unik pesanan" },
+        "queueNumber": { "type": "string", "description": "Nomor antrean SP-001 dst" },
+        "customerName": { "type": "string", "description": "Nama pemesan" },
+        "className": { "type": "string", "description": "Kelas pemesan" },
+        "whatsapp": { "type": "string", "description": "Nomor WhatsApp" },
+        "fileName": { "type": "string", "description": "Nama file dokumen" },
+        "fileSize": { "type": "string", "description": "Ukuran file" },
+        "paperSize": { "type": "string", "description": "Ukuran kertas A4/F4" },
+        "paperType": { "type": "string", "description": "Jenis kertas HVS/Buffalo/Foto" },
+        "printColor": { "type": "string", "description": "Warna cetak" },
+        "totalPages": { "type": "number", "description": "Total halaman dokumen" },
+        "calculatedPages": { "type": "number", "description": "Halaman yang dicetak" },
+        "copies": { "type": "number", "description": "Jumlah rangkap" },
+        "estimatedCost": { "type": "number", "description": "Biaya total cetak" },
+        "estimatedTime": { "type": "number", "description": "Estimasi waktu menit" },
+        "status": { "type": "string", "description": "Status proses cetak" },
+        "paymentMethod": { "type": "string", "description": "CASH atau QRIS" },
+        "paymentStatus": { "type": "string", "description": "PAID atau UNPAID" },
+        "createdAt": { "type": "string", "description": "ISO timestamp pembuatan" },
+        "updatedAt": { "type": "string", "description": "ISO timestamp update" }
+      },
+      "required": ["orderId", "queueNumber", "customerName", "className", "whatsapp", "fileName", "estimatedCost", "status", "paymentMethod", "paymentStatus", "createdAt"]
+    },
+    "RewardRedemption": {
+      "title": "RewardRedemption",
+      "description": "Riwayat klaim reward loyalty",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "customerName": { "type": "string" },
+        "className": { "type": "string" },
+        "whatsapp": { "type": "string" },
+        "rewardName": { "type": "string" },
+        "pointsUsed": { "type": "number" },
+        "redeemedAt": { "type": "string" },
+        "petugasName": { "type": "string" }
+      },
+      "required": ["id", "customerName", "className", "whatsapp", "rewardName", "pointsUsed", "redeemedAt"]
+    }
+  },
+  "firestore": {
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Koleksi semua pesanan print real-time"
+    },
+    "/redemptions/{redemptionId}": {
+      "schema": { "$ref": "#/entities/RewardRedemption" },
+      "description": "Koleksi riwayat reward loyalty"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // SATSET PRINT collections - allow read/write for orders, loyalty, and settings
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}
